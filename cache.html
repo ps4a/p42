@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="webkitty.appcache">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050810">
+<title>فحص الكاش — بلاي ستور المشتل</title>
+<link rel="stylesheet" href="css/ps4a.css">
+</head>
+<body>
+<div class="wrap doc">
+  <header class="brand" style="margin-bottom:16px">
+    <div class="ring" style="width:76px;height:76px">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 10h4M8 8v4M15 9h.01M18 11h.01M17.32 5H6.68a4 4 0 0 0-3.97 3.53l-1 8.47A3 3 0 0 0 4.66 20a3 3 0 0 0 2.83-2l.53-1.6a2 2 0 0 1 1.9-1.4h4.16a2 2 0 0 1 1.9 1.4l.53 1.6a3 3 0 0 0 2.83 2 3 3 0 0 0 2.95-3l-1-8.47A4 4 0 0 0 17.32 5z"/>
+      </svg>
+    </div>
+    <h1 style="margin-top:12px">فحص <span class="accent">الكاش</span></h1>
+    <p class="sub" style="margin:4px 0 0">تأكّد أن الموقع جاهز للعمل بدون إنترنت قبل أن تفصل الشبكة</p>
+  </header>
+
+  <div class="card">
+    <h2>حالة التخزين المحلي</h2>
+    <div class="row"><span class="k">دعم AppCache</span><span class="pill dim" id="acSupport">—</span></div>
+    <div class="row"><span class="k">حالة الكاش</span><span class="pill dim" id="acState">—</span></div>
+    <div class="row"><span class="k">الاتصال</span><span class="pill dim" id="net">—</span></div>
+    <div class="row"><span class="k">الملفات المحفوظة</span><span class="pill gold" id="files">—</span></div>
+    <div class="status loading" id="verdict" style="margin-top:14px;margin-bottom:0">
+      <span class="spin"></span>جارٍ الفحص…
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>خطوات التحضير</h2>
+    <ol>
+      <li>افتح الموقع والجهاز <b>متصل بالإنترنت</b>.</li>
+      <li>انتظر حتى تظهر هنا كلمة <b>جاهز ✓</b> (أول مرة قد تأخذ 10–30 ثانية).</li>
+      <li>افتح الصفحة الرئيسية مرة أخرى ثم أطفئ الإنترنت وأعد تشغيل الجهاز للتجربة.</li>
+    </ol>
+    <p class="tip">إذا ظهر <b>«تعذّر»</b> وأنت متصل، أعد تحميل هذه الصفحة مرة أو مرتين حتى يكتمل التنزيل.</p>
+  </div>
+
+  <div class="card">
+    <h2>الملفات</h2>
+    <div class="grid" id="list"></div>
+  </div>
+
+  <a class="back" href="index.html">رجوع للرئيسية</a>
+
+  <footer class="footer">
+    <div class="dev">تصميم وتطوير : ( بلاي ستور المشتل )</div>
+    <div class="contact">تواصل : <a href="tel:07749932347">07749932347</a></div>
+    <div class="loc">موقعنا : بغداد / المشتل / شارع الكوسترات</div>
+    <div class="rights">جميع الحقوق محفوظة &copy; 2026</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ac = window.applicationCache;
+  var NAMES = { 0: "غير مبدوء", 1: "خامل (محفوظ سابقًا)", 2: "فحص", 3: "تنزيل", 4: "تحديث جاهز", 5: "منتهي" };
+
+  $("net").textContent = navigator.onLine ? "متصل" : "أوفلاين";
+  $("net").className = "pill " + (navigator.onLine ? "ok" : "dim");
+
+  if (!ac) {
+    $("acSupport").textContent = "غير مدعوم";
+    $("acSupport").className = "pill bad";
+    $("acState").textContent = "—";
+    $("verdict").className = "status error";
+    $("verdict").textContent = "هذا المتصفح لا يدعم AppCache — استخدم متصفح PS4";
+  } else {
+    $("acSupport").textContent = "مدعوم";
+    $("acSupport").className = "pill ok";
+
+    function paint() {
+      var s = ac.status;
+      $("acState").textContent = (NAMES[s] || "?") + " (" + s + ")";
+      $("acState").className = "pill " + (s === 1 || s === 4 ? "ok" : "gold");
+      if (s === 4) {
+        $("verdict").className = "status success";
+        $("verdict").textContent = "جاهز ✓ — الموقع يعمل بدون إنترنت";
+      } else if (s === 1) {
+        $("verdict").className = "status success";
+        $("verdict").textContent = "جاهز ✓ — الموقع يعمل بدون إنترنت";
+      } else if (s === 3 || s === 2) {
+        $("verdict").className = "status loading";
+        $("verdict").innerHTML = '<span class="spin"></span>' + (NAMES[s] || "جارٍ") + "…";
+      } else {
+        $("verdict").className = "status error";
+        $("verdict").textContent = "الكاش غير مكتمل — أعد التحميل وأنت متصل";
+      }
+    }
+
+    function on(n, f) { try { ac.addEventListener(n, f, false); } catch (e) {} }
+    on("checking", paint); on("downloading", paint); on("progress", paint);
+    on("cached", paint); on("updateready", paint); on("noupdate", paint);
+    on("error", paint); on("obsolete", paint);
+
+    paint();
+    try { ac.update(); } catch (e) {}
+    setInterval(paint, 1000);
+  }
+
+  var FILES = [
+    ["index.html", "index.html"], ["jb.html", "jb.html"], ["jb13.html", "jb13.html"],
+    ["help.html", "help.html"], ["payloads.html", "payloads.html"], ["cache.html", "cache.html"],
+    ["css/ps4a.css", "التصميم"], ["js/shim.js", "shim"],
+    ["src/slopkit-afterglow/jb.js", "Afterglow"], ["src/relapse/jb.js", "Relapse"],
+    ["src/relapse/ps4_offsets.js", "إزاحات Relapse"],
+    ["src/kpatches/1100.bin", "patch 11.00"], ["src/kpatches/1352.bin", "patch 13.52"],
+    ["src/kpatches/1402.bin", "patch 14.02"],
+    ["payloads/goldhen.bin", "GoldHEN"]
+  ];
+  var okCount = 0, list = $("list");
+  $("files").textContent = "0/" + FILES.length;
+
+  FILES.forEach(function (f) {
+    var row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = "<b>" + f[1] + "</b><small>" + f[0] + "</small>";
+    list.appendChild(row);
+    var x = new XMLHttpRequest();
+    x.open("GET", f[0], true);
+    x.onload = function () {
+      if (x.status === 200 || x.status === 0) {
+        okCount++;
+        row.innerHTML += '<span class="tag ld">محفوظ ✓</span>';
+      } else {
+        row.innerHTML += '<span class="tag">فشل</span>';
+      }
+      $("files").textContent = okCount + "/" + FILES.length;
+    };
+    x.onerror = function () { row.innerHTML += '<span class="tag">فشل</span>'; };
+    x.send();
+  });
+})();
+</script>
+</body>
+</html>

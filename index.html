@@ -41,6 +41,7 @@
 
   <nav class="chips">
     <a href="payloads.html">قائمة الحِزم</a>
+    <a href="cache.html">فحص الكاش</a>
     <a href="help.html">مساعدة</a>
   </nav>
 
@@ -77,7 +78,6 @@
   setPill("fw", fw || "غير معروف", ok ? "gold" : (fw ? "bad" : "dim"));
   setPill("chain", is14 ? "Slopkit Afterglow" : (is13 ? "Relapse" : "—"), ok ? "gold" : "dim");
 
-  /* الزيارات والاتصال والكاش */
   var visitKey = "ps4a_mashtal_visits_v1";
   var visits = 1;
   try {
@@ -86,9 +86,9 @@
   } catch (e) {}
   $("visitCount").textContent = visits;
   $("hostStatus").textContent = navigator.onLine ? "متصل" : "أوفلاين";
-  $("cacheStatus").textContent = window.applicationCache ? "AppCache" : ("serviceWorker" in navigator ? "SW" : "—");
 
   var boot = $("bootBtn");
+  var cacheEl = $("cacheStatus");
   function setState(cls, html) { boot.className = "status " + cls; boot.innerHTML = html; }
 
   function go() {
@@ -97,21 +97,91 @@
     location.replace(page + "?payload=" + encodeURIComponent(PAYLOAD));
   }
 
-  if (isPS4 && ok) {
-    /* تشغيل فوري: لا زر ولا عدّاد */
-    setState("loading", '<span class="spin"></span>جارٍ تنفيذ الثغرة…');
-    setTimeout(go, 60);
-  } else if (isPS4) {
+  var done = false;
+  function finish(msg) {
+    if (done) return;
+    done = true;
+    setState("loading", '<span class="spin"></span>' + msg);
+    setTimeout(go, 200);
+  }
+
+  function unsupported() {
     setState("error", "الإصدار غير مدعوم");
     $("warn").className = "notice bad show";
     $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة.<br>" +
       "المدعوم حاليًا: <b>11.00 · 13.00 · 13.02 · 13.04 · 13.50 · 13.52 · 14.00 · 14.02</b>";
-  } else {
+  }
+
+  function notPS4() {
     setState("error", "هذا الموقع مخصص لأجهزة PS4 فقط");
     $("warn").className = "notice show";
     $("warn").innerHTML = "افتح الرابط من <b>متصفح PlayStation 4</b> ليعمل الجلبريك تلقائيًا.<br>" +
       "وضع الاختبار: <a href=\"jb.html?payload=./payloads/goldhen.bin\">Afterglow</a> · " +
       "<a href=\"jb13.html?payload=./payloads/goldhen.bin\">Relapse</a>";
+  }
+
+  if (!isPS4) { notPS4(); }
+  else if (!ok) { unsupported(); }
+  else {
+    var ac = window.applicationCache;
+
+    /* لا يوجد دعم للكاش: نفّذ مباشرة */
+    if (!ac || ac.status === 0) {
+      cacheEl.textContent = "غير مدعوم";
+      finish("جارٍ تنفيذ الثغرة…");
+    } else {
+      var started = Date.now();
+      setState("loading", '<span class="spin"></span>تحضير الكاش للعمل بدون إنترنت…');
+      cacheEl.textContent = "0%";
+
+      function on(name, fn) { try { ac.addEventListener(name, fn, false); } catch (e) {} }
+      function ready(msg) {
+        cacheEl.textContent = "جاهز ✓";
+        finish(msg);
+      }
+
+      var lastProgress = Date.now();
+      on("progress", function (e) {
+        lastProgress = Date.now();
+        if (e && e.lengthComputable && e.total) {
+          var p = Math.min(99, Math.round(e.loaded / e.total * 100));
+          cacheEl.textContent = p + "%";
+        }
+      });
+      on("checking", function () { if (!done) cacheEl.textContent = "فحص…"; });
+      on("downloading", function () { if (!done) cacheEl.textContent = "تنزيل…"; });
+      on("cached", function () { ready("تم تحضير الكاش — جارٍ تنفيذ الثغرة…"); });
+      on("updateready", function () {
+        try { ac.swapCache(); } catch (e) {}
+        ready("تم تحديث الكاش — جارٍ تنفيذ الثغرة…");
+      });
+      on("noupdate", function () { ready("الكاش محدّث — جارٍ تنفيذ الثغرة…"); });
+      on("error", function () {
+        /* فشل التحديث: قد يكون الجهاز أوفلاين وكاش قديم موجود */
+        cacheEl.textContent = ac.status === 1 ? "جاهز ✓" : "تعذّر";
+        finish("جارٍ تنفيذ الثغرة…");
+      });
+      on("obsolete", function () {
+        cacheEl.textContent = "منتهي";
+        finish("جارٍ تنفيذ الثغرة…");
+      });
+
+      try { ac.update(); } catch (e) {}
+
+      /* شبكة أمان: ننتظر اكتمال التنزيل ما دام يتقدم، وإلا نكمل بعد 25 ثانية */
+      var watchdog = setInterval(function () {
+        if (done) { clearInterval(watchdog); return; }
+        var busy = ac.status === 3 || ac.status === 2 || (ac.status === 1 && Date.now() - started < 12000);
+        var quiet = Date.now() - lastProgress > 25000;
+        var tooLong = Date.now() - started > 150000;
+        if (!busy || quiet || tooLong) {
+          clearInterval(watchdog);
+          cacheEl.textContent = "غير مؤكد";
+          finish("جارٍ تنفيذ الثغرة…");
+        }
+      }, 2000);
+      void started;
+    }
   }
 
   if ("serviceWorker" in navigator) {

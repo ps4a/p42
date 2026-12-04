@@ -1,5 +1,5 @@
 /* WebKitty Lite 14.02 — Service Worker (بديل حديث لـ AppCache) */
-var CACHE_NAME = "webkitty-1402-v5";
+var CACHE_NAME = "webkitty-1402-v6";
 var ASSETS = [
   "./",
   "index.html",
@@ -7,6 +7,7 @@ var ASSETS = [
   "jb13.html",
   "help.html",
   "payloads.html",
+  "cache.html",
   "css/ps4a.css",
   "js/shim.js",
   "src/slopkit-afterglow/jb.js",

@@ -1,8 +1,10 @@
 CACHE MANIFEST
-# WebKitty Lite — 11.00–14.02 — v2.2.0
+# WebKitty Lite — 11.00–14.02 — v2.3.0
 
 CACHE:
-index.html
+./
+./index.html
+cache.html
 jb.html
 jb13.html
 help.html
