@@ -17,7 +17,6 @@
   </header>
 
   <div class="status loading" id="bootBtn" role="status" aria-live="polite"><span class="spin"></span>جارٍ اكتشاف النظام…</div>
-  <p class="hint">تُعرض هذه الشاشة لثوانٍ قليلة ثم يبدأ التنفيذ تلقائيًا</p>
 
   <section class="card">
     <div class="card-title">حالة النظام</div>
@@ -84,7 +83,6 @@
   $("visitCount").textContent = visits;
   $("hostStatus").textContent = navigator.onLine ? "متصل" : "أوفلاين";
 
-  var startedAt = Date.now();
   var boot = $("bootBtn");
   var cacheEl = $("cacheStatus");
   function setState(cls, html) { boot.className = "status " + cls; boot.innerHTML = html; }
@@ -92,10 +90,7 @@
   function go() {
     try { sessionStorage.setItem("payload_path", PAYLOAD); } catch (e) {}
     /* بلا معاملات في الرابط: الكاش يطابق العناوين حرفيًا */
-    var wait = Math.max(0, 2800 - (Date.now() - startedAt));
-    setTimeout(function () {
-      location.replace(is14 ? "jb.html" : "jb13.html");
-    }, wait);
+    location.replace(is14 ? "jb.html" : "jb13.html");
   }
 
   var done = false;
