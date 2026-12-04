@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# WebKitty Lite — 11.00–14.02 — v2.4.0
+# WebKitty Lite — 11.00–14.02 — v2.5.0
 
 CACHE:
 ./
@@ -10,6 +10,8 @@ jb13.html
 help.html
 payloads.html
 css/ps4a.css
+img/logo.jpg
+img/logo-sm.jpg
 js/shim.js
 src/slopkit-afterglow/jb.js
 src/slopkit-afterglow/core.js

@@ -11,16 +11,13 @@
 <div class="wrap">
 
   <header class="brand">
-    <div class="ring">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 10h4M8 8v4M15 9h.01M18 11h.01M17.32 5H6.68a4 4 0 0 0-3.97 3.53l-1 8.47A3 3 0 0 0 4.66 20a3 3 0 0 0 2.83-2l.53-1.6a2 2 0 0 1 1.9-1.4h4.16a2 2 0 0 1 1.9 1.4l.53 1.6a3 3 0 0 0 2.83 2 3 3 0 0 0 2.95-3l-1-8.47A4 4 0 0 0 17.32 5z"/>
-      </svg>
-    </div>
+    <img class="logo-img" src="img/logo.jpg" alt="بلاي ستور المشتل">
     <div class="brand-name">بلاي ستور<span>المشتل</span></div>
     <div class="tagline">مستضيف الثغرة · <b>11.00</b> حتى <b>14.02</b></div>
   </header>
 
   <div class="status loading" id="bootBtn" role="status" aria-live="polite"><span class="spin"></span>جارٍ اكتشاف النظام…</div>
+  <p class="hint">تُعرض هذه الشاشة لثوانٍ قليلة ثم يبدأ التنفيذ تلقائيًا</p>
 
   <section class="card">
     <div class="card-title">حالة النظام</div>
@@ -87,6 +84,7 @@
   $("visitCount").textContent = visits;
   $("hostStatus").textContent = navigator.onLine ? "متصل" : "أوفلاين";
 
+  var startedAt = Date.now();
   var boot = $("bootBtn");
   var cacheEl = $("cacheStatus");
   function setState(cls, html) { boot.className = "status " + cls; boot.innerHTML = html; }
@@ -94,7 +92,10 @@
   function go() {
     try { sessionStorage.setItem("payload_path", PAYLOAD); } catch (e) {}
     /* بلا معاملات في الرابط: الكاش يطابق العناوين حرفيًا */
-    location.replace(is14 ? "jb.html" : "jb13.html");
+    var wait = Math.max(0, 2800 - (Date.now() - startedAt));
+    setTimeout(function () {
+      location.replace(is14 ? "jb.html" : "jb13.html");
+    }, wait);
   }
 
   var done = false;

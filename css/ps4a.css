@@ -68,6 +68,16 @@ img,svg{display:block}
   padding:4px 12px;border-radius:999px}
 .tagline b{color:var(--cyan);font-weight:800}
 
+
+/* ---------- الشعار ---------- */
+.logo-img{width:152px;height:152px;border-radius:50%;border:3px solid var(--gold);
+  object-fit:cover;background:#050810;
+  box-shadow:0 0 24px rgba(255,204,0,.35),0 8px 26px rgba(0,0,0,.55)}
+.jb-logo{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);
+  object-fit:cover;background:#050810;box-shadow:0 0 8px rgba(255,204,0,.3);margin-inline-end:9px;flex:0 0 auto}
+.jb-credit{text-align:center;font-size:10.5px;color:#4a5a75;margin-top:6px;line-height:1.6}
+.hint{text-align:center;font-size:12px;color:#6b7f99;margin:-4px 0 14px}
+
 /* ---------- البطاقات ---------- */
 .card{
   background:linear-gradient(180deg,var(--surface),var(--surface2));
