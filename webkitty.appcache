@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# WebKitty Lite — 11.00–14.02 — v2.3.0
+# WebKitty Lite — 11.00–14.02 — v2.4.0
 
 CACHE:
 ./
@@ -31,6 +31,9 @@ src/kpatches/1352.bin
 src/kpatches/1400.bin
 src/kpatches/1402.bin
 payloads/goldhen.bin
+
+FALLBACK:
+/p42/ /p42/index.html
 
 NETWORK:
 *

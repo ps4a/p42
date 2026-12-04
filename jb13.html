@@ -31,7 +31,13 @@
     p = m ? decodeURIComponent(m[1]) : null;
     if (p) sessionStorage.setItem("payload_path", p);
   } catch (e) {}
-  window.log("[*] الحزمة: " + (p || "غير محددة"));
+  if (!p) {
+    try {
+      p = sessionStorage.getItem("payload_path") || "./payloads/goldhen.bin";
+      sessionStorage.setItem("payload_path", p);
+    } catch (e) { p = "./payloads/goldhen.bin"; }
+  }
+  window.log("[*] الحزمة: " + p);
 })();
 </script>
 <script type="module" src="./src/relapse/jb.js"></script>

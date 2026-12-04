@@ -93,8 +93,8 @@
 
   function go() {
     try { sessionStorage.setItem("payload_path", PAYLOAD); } catch (e) {}
-    var page = is14 ? "jb.html" : "jb13.html";
-    location.replace(page + "?payload=" + encodeURIComponent(PAYLOAD));
+    /* بلا معاملات في الرابط: الكاش يطابق العناوين حرفيًا */
+    location.replace(is14 ? "jb.html" : "jb13.html");
   }
 
   var done = false;
@@ -116,8 +116,8 @@
     setState("error", "هذا الموقع مخصص لأجهزة PS4 فقط");
     $("warn").className = "notice show";
     $("warn").innerHTML = "افتح الرابط من <b>متصفح PlayStation 4</b> ليعمل الجلبريك تلقائيًا.<br>" +
-      "وضع الاختبار: <a href=\"jb.html?payload=./payloads/goldhen.bin\">Afterglow</a> · " +
-      "<a href=\"jb13.html?payload=./payloads/goldhen.bin\">Relapse</a>";
+      "وضع الاختبار: <a href=\"jb.html\">Afterglow</a> · " +
+      "<a href=\"jb13.html\">Relapse</a>";
   }
 
   if (!isPS4) { notPS4(); }
