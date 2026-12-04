@@ -3,60 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مساعدة — WebKitty Lite 14.02</title>
-<style>
-  :root{--bg:#0b1220;--panel:#111c2f;--line:#1f2f4a;--dim:#8fa3bf;--ok:#22c55e;--warn:#f59e0b}
-  *{box-sizing:border-box}
-  body{margin:0;padding:28px 18px 50px;background:var(--bg);color:#e6edf7;
-    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.95}
-  .wrap{max-width:720px;margin:0 auto}
-  h1{font-size:22px;margin:0 0 4px}
-  .sub{color:var(--dim);font-size:13.5px;margin:0 0 22px}
-  h2{font-size:17px;margin:26px 0 10px;color:#9dc2ff}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-  ol,ul{padding-inline-start:22px;margin:8px 0}
-  li{margin:6px 0;font-size:14.5px}
-  code{background:#0c1526;border:1px solid var(--line);padding:2px 7px;border-radius:6px;
-    font-size:13px;direction:ltr;display:inline-block}
-  .tip{border-right:3px solid var(--ok);background:rgba(34,197,94,.07);padding:10px 14px;border-radius:10px;font-size:14px}
-  .warn{border-right:3px solid var(--warn);background:rgba(245,158,11,.08);padding:10px 14px;border-radius:10px;font-size:14px}
-  a.back{display:inline-block;margin-top:26px;color:#7fb0ff;text-decoration:none;
-    border:1px solid var(--line);padding:8px 16px;border-radius:10px;font-size:14px}
-</style>
+<meta name="theme-color" content="#050810">
+<title>مساعدة — بلاي ستور المشتل</title>
+<link rel="stylesheet" href="css/ps4a.css">
 </head>
 <body>
-<div class="wrap">
-  <h1>كيف تستخدم الموقع</h1>
-  <p class="sub">خطوات مختصرة لفتح الحماية على PS4: 14.00/14.02 (Afterglow) و 11.00 و13.00–13.52 (Relapse)</p>
+<div class="wrap doc">
+  <header class="brand" style="margin-bottom:16px">
+    <div class="ring" style="width:76px;height:76px">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 10h4M8 8v4M15 9h.01M18 11h.01M17.32 5H6.68a4 4 0 0 0-3.97 3.53l-1 8.47A3 3 0 0 0 4.66 20a3 3 0 0 0 2.83-2l.53-1.6a2 2 0 0 1 1.9-1.4h4.16a2 2 0 0 1 1.9 1.4l.53 1.6a3 3 0 0 0 2.83 2 3 3 0 0 0 2.95-3l-1-8.47A4 4 0 0 0 17.32 5z"/>
+      </svg>
+    </div>
+    <h1 style="margin-top:12px">كيف تستخدم <span class="accent">الموقع</span></h1>
+    <p class="sub" style="margin:4px 0 0">فتح الحماية تلقائيًا لإصدارات 11.00 و13.00–13.52 و14.00/14.02</p>
+  </header>
 
   <div class="card">
     <h2>1) استضافة الموقع (مرة واحدة)</h2>
     <ol>
       <li>ثبّت <b>Python 3</b> على حاسوب متصل بنفس شبكة الواي فاي مع الـ PS4.</li>
       <li>افتح مجلد الموقع في الطرفية ثم شغّل: <code>python3 server.py</code></li>
-      <li>اعرف عنوان الحاسوب المحلي (مثال <code>192.168.1.10</code>) من إعدادات الشبكة.</li>
-      <li>أو ارفع الملفات على أي استضافة تدعم <code>text/cache-manifest</code> (GitHub Pages لا يضبطه).</li>
+      <li>اعرف عنوان الحاسوب المحلي من إعدادات الشبكة، مثال: <code>192.168.1.10</code></li>
+      <li>أو استخدم النسخة المنشورة على GitHub Pages: <code>https://ps4a.github.io/p42/</code></li>
     </ol>
   </div>
 
   <div class="card">
     <h2>2) على جهاز PS4</h2>
     <ol>
-      <li>افتح متصفح الـ PS4 واكتب: <code>http://192.168.1.10:8080</code></li>
-      <li>انتظر 3 ثوانٍ — يبدأ التنفيذ تلقائيًا (أو اضغط «ابدأ الجلبريك»).</li>
+      <li>افتح متصفح الـ PS4 واكتب عنوان الموقع.</li>
+      <li>لا يوجد زر «ابدأ» — يبدأ التنفيذ تلقائيًا فور فتح الصفحة.</li>
       <li>راقب السجل: تظهر مراحل WebKit ثم النواة ثم حقن GoldHEN.</li>
       <li>عند ظهور <b>«تم الجلبريك بنجاح»</b> أغلق الصفحة وابدأ اللعب.</li>
     </ol>
-    <p class="tip">بعد أول زيارة يُخزَّن كل شيء محليًا، فيعمل الموقع لاحقًا <b>بدون إنترنت</b> — يكفي أن يبقى جهاز الاستضافة على نفس الشبكة، أو استخدم النسخة المستضافة على الإنترنت إن كانت متاحة.</p>
+    <p class="tip">بعد أول زيارة يُخزَّن كل شيء محليًا، فيعمل الموقع لاحقًا <b>بدون إنترنت</b> من الكاش.</p>
   </div>
 
   <div class="card">
     <h2>3) حل المشاكل</h2>
     <ul>
-      <li><b>«ليس PS4»</b>: أنت تفتح الرابط من حاسوب/جوال؛ افتحه من متصفح الجهاز.</li>
+      <li><b>«هذا الموقع مخصص لأجهزة PS4 فقط»</b>: أنت تفتح الرابط من حاسوب/جوال؛ افتحه من متصفح الجهاز.</li>
       <li><b>توقف عند «running the primitive»</b>: فشل WebKit — أعد فتح المتصفح وحاول مجددًا (نسبة النجاح ليست 100%).</li>
       <li><b>«Restored by the browser»</b>: المتصفح استعاد الصفحة القديمة؛ ارجع للصفحة الرئيسية وابدأ من جديد.</li>
-      <li><b>«no patch set for firmware»</b>: تأكد من وجود <code>src/kpatches/1402.bin</code>.</li>
+      <li><b>«no patch set for firmware»</b>: تأكد من وجود ملف الإزاحات المناسب في <code>src/kpatches/</code> مثل <code>1100.bin</code> و<code>1402.bin</code>.</li>
       <li><b>شاشة سوداء أو تعليق الجهاز</b>: أطفئ الجهاز من زر الطاقة مع الضغط المستمر، ثم أعد المحاولة.</li>
     </ul>
   </div>
@@ -67,7 +57,14 @@
     النتيجة ليست مضمونة: كل محاولة قد تنتهي بتعليق الجهاز. استخدم ما تفهمه على مسؤوليتك.</p>
   </div>
 
-  <a class="back" href="index.html">← رجوع للرئيسية</a>
+  <a class="back" href="index.html">رجوع للرئيسية</a>
+
+  <footer class="footer">
+    <div class="dev">تصميم وتطوير : ( بلاي ستور المشتل )</div>
+    <div class="contact">تواصل : <a href="tel:07749932347">07749932347</a></div>
+    <div class="loc">موقعنا : بغداد / المشتل / شارع الكوسترات</div>
+    <div class="rights">جميع الحقوق محفوظة &copy; 2026</div>
+  </footer>
 </div>
 </body>
 </html>

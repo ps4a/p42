@@ -3,82 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>WebKitty Lite — PS4 13.xx / 14.xx</title>
-<style>
-  :root{
-    --bg:#0b1220; --panel:#111c2f; --panel2:#0f1729; --line:#1f2f4a;
-    --ps:#2f7cf6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
-    --txt:#e6edf7; --dim:#8fa3bf;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
-    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
-  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;padding:28px 18px 40px;
-    background:radial-gradient(1200px 600px at 50% -10%,#16294a 0%,var(--bg) 60%) no-repeat;}
-  .wrap{width:100%;max-width:560px}
-  header{text-align:center;margin-bottom:22px}
-  .logo{width:88px;height:88px;border-radius:22px;display:flex;align-items:center;justify-content:center;
-    margin:0 auto 14px;background:linear-gradient(160deg,#1b2a46,#0f1729);border:1px solid var(--line);
-    box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05)}
-  .logo svg{width:52px;height:52px}
-  h1{font-size:24px;margin:0 0 6px;letter-spacing:.3px}
-  .sub{color:var(--dim);font-size:14px;margin:0}
-  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
-    border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:10px 0;border-bottom:1px dashed #1a2942;font-size:14px}
-  .row:last-child{border-bottom:0}
-  .row span:first-child{color:var(--dim)}
-  .pill{padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--line);
-    background:#0c1526;color:var(--dim)}
-  .pill.ok{color:#0b1220;background:var(--ok);border-color:transparent}
-  .pill.warn{color:#1a1206;background:var(--warn);border-color:transparent}
-  .pill.bad{color:#fff;background:var(--bad);border-color:transparent}
-  .status{text-align:center;font-size:18px;font-weight:800;padding:6px 0 2px}
-  .status .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ps);
-    box-shadow:0 0 12px var(--ps);margin-inline-end:8px;vertical-align:middle;animation:p 1s infinite}
-  @keyframes p{50%{opacity:.3}}
-  .bar{height:6px;border-radius:999px;background:#0c1526;overflow:hidden;margin-top:14px;border:1px solid var(--line)}
-  .bar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,#3b8bff,#22c55e);
-    transition:width .4s ease}
-  .warnbox{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);color:#ffd89b;
-    border-radius:14px;padding:14px;font-size:13.5px;line-height:1.9;margin-bottom:16px;display:none}
-  .warnbox.show{display:block}
-  .warnbox a{color:#9dc2ff}
-  footer{color:#5f7594;font-size:12px;text-align:center;margin-top:18px;line-height:1.9}
-  .links a{color:#7fb0ff;text-decoration:none}
-</style>
+<meta name="theme-color" content="#050810">
+<title>بلاي ستور المشتل · مستضيف ثغرة PS4</title>
+<link rel="stylesheet" href="css/ps4a.css">
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#4d94ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 6.5 12 2l9 4.5v11L12 22l-9-4.5z"/>
-        <path d="M3 6.5 12 11l9-4.5M12 11v11"/>
+
+  <header class="brand">
+    <div class="ring">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 10h4M8 8v4M15 9h.01M18 11h.01M17.32 5H6.68a4 4 0 0 0-3.97 3.53l-1 8.47A3 3 0 0 0 4.66 20a3 3 0 0 0 2.83-2l.53-1.6a2 2 0 0 1 1.9-1.4h4.16a2 2 0 0 1 1.9 1.4l.53 1.6a3 3 0 0 0 2.83 2 3 3 0 0 0 2.95-3l-1-8.47A4 4 0 0 0 17.32 5z"/>
       </svg>
     </div>
-    <h1>WebKitty Lite</h1>
-    <p class="sub">مستضيف ثغرة PS4 — 11.00 إلى 14.02 · يعمل أوفلاين</p>
+    <div class="brand-name">بلاي ستور<span>المشتل</span></div>
+    <div class="tagline">مستضيف الثغرة · <b>11.00</b> حتى <b>14.02</b></div>
   </header>
 
-  <div class="card">
-    <div class="status"><span class="dot"></span><span id="statusText">جاري التشغيل…</span></div>
-    <div class="bar"><i id="prog"></i></div>
-    <div class="row" style="margin-top:12px"><span>الجهاز</span><span id="dev" class="pill">جاري الفحص…</span></div>
-    <div class="row"><span>إصدار النظام</span><span id="fw" class="pill">—</span></div>
-    <div class="row"><span>سلسلة الثغرة</span><span id="chain" class="pill">—</span></div>
-    <div class="row"><span>الحزمة</span><span class="pill ok">GoldHEN v2.4b18.14</span></div>
+  <div class="status loading" id="bootBtn" role="status" aria-live="polite"><span class="spin"></span>جارٍ اكتشاف النظام…</div>
+
+  <section class="card">
+    <div class="card-title">حالة النظام</div>
+    <div class="row"><span class="k">الجهاز</span><span class="pill dim" id="dev">—</span></div>
+    <div class="row"><span class="k">إصدار النظام</span><span class="pill dim" id="fw">جارٍ الفحص…</span></div>
+    <div class="row"><span class="k">سلسلة الثغرة</span><span class="pill dim" id="chain">—</span></div>
+    <div class="row"><span class="k">الحزمة</span><span class="pill gold">GoldHEN v2.4b18.14</span></div>
+  </section>
+
+  <div class="notice" id="warn"></div>
+
+  <div class="stats">
+    <div class="mini"><div class="num" id="visitCount">—</div><div class="lbl">الزيارات</div></div>
+    <div class="mini"><div class="num c" id="hostStatus">—</div><div class="lbl">الاتصال</div></div>
+    <div class="mini"><div class="num g" id="cacheStatus">—</div><div class="lbl">الكاش</div></div>
+    <div class="mini"><div class="num" id="fwCount">8</div><div class="lbl">إصدارات مدعومة</div></div>
   </div>
 
-  <div id="warn" class="warnbox"></div>
+  <nav class="chips">
+    <a href="payloads.html">قائمة الحِزم</a>
+    <a href="help.html">مساعدة</a>
+  </nav>
 
-  <footer>
-    <div class="links"><a href="payloads.html">قائمة الحِزم</a> · <a href="help.html">مساعدة</a></div>
-    نسخة محلية من WebKitty — Afterglow (Raw Game) و Relapse (Nathan Fargo) · شكرًا ArabPixel ومساهمي المشهد.<br>
-    الاستخدام على مسؤوليتك — لا تُحدّث النظام بعد الجلبريك.
+  <footer class="footer">
+    <div class="dev">تصميم وتطوير : ( بلاي ستور المشتل )</div>
+    <div class="contact">تواصل : <a href="tel:07749932347">07749932347</a></div>
+    <div class="loc">موقعنا : بغداد / المشتل / شارع الكوسترات</div>
+    <div class="rights">جميع الحقوق محفوظة &copy; 2026</div>
+    <div class="credit">المحرّكان: Afterglow و Relapse · شكرًا ArabPixel ومساهمي المشهد</div>
   </footer>
 </div>
 
@@ -96,12 +67,29 @@
   var is13 = /^(13\.(00|02|04|50|52)|11\.00)$/.test(fw || "");
   var ok = is14 || is13;
 
-  $("dev").textContent = isPS4 ? "PlayStation 4" : "ليس PS4";
-  $("dev").className = "pill " + (isPS4 ? "ok" : "warn");
-  $("fw").textContent = fw || "غير معروف";
-  $("fw").className = "pill " + (ok ? "ok" : (fw ? "bad" : "warn"));
-  $("chain").textContent = is14 ? "Slopkit Afterglow" : (is13 ? "Relapse" : "—");
-  $("chain").className = "pill " + (ok ? "ok" : "warn");
+  function setPill(id, text, cls) {
+    var el = $(id);
+    el.textContent = text;
+    el.className = "pill " + cls;
+  }
+
+  setPill("dev", isPS4 ? "PlayStation 4" : "ليس PS4", isPS4 ? "ok" : "bad");
+  setPill("fw", fw || "غير معروف", ok ? "gold" : (fw ? "bad" : "dim"));
+  setPill("chain", is14 ? "Slopkit Afterglow" : (is13 ? "Relapse" : "—"), ok ? "gold" : "dim");
+
+  /* الزيارات والاتصال والكاش */
+  var visitKey = "ps4a_mashtal_visits_v1";
+  var visits = 1;
+  try {
+    visits = (parseInt(localStorage.getItem(visitKey) || "0", 10) || 0) + 1;
+    localStorage.setItem(visitKey, String(visits));
+  } catch (e) {}
+  $("visitCount").textContent = visits;
+  $("hostStatus").textContent = navigator.onLine ? "متصل" : "أوفلاين";
+  $("cacheStatus").textContent = window.applicationCache ? "AppCache" : ("serviceWorker" in navigator ? "SW" : "—");
+
+  var boot = $("bootBtn");
+  function setState(cls, html) { boot.className = "status " + cls; boot.innerHTML = html; }
 
   function go() {
     try { sessionStorage.setItem("payload_path", PAYLOAD); } catch (e) {}
@@ -111,22 +99,19 @@
 
   if (isPS4 && ok) {
     /* تشغيل فوري: لا زر ولا عدّاد */
-    $("prog").style.width = "100%";
-    $("statusText").textContent = "جاري التنفيذ…";
+    setState("loading", '<span class="spin"></span>جارٍ تنفيذ الثغرة…');
     setTimeout(go, 60);
   } else if (isPS4) {
-    $("statusText").textContent = "الإصدار غير مدعوم";
-    $("prog").style.width = "0";
-    $("warn").className = "warnbox show";
-    $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة " +
-      "(المدعوم: 11.00، 13.00، 13.02، 13.04، 13.50، 13.52، 14.00، 14.02).";
+    setState("error", "الإصدار غير مدعوم");
+    $("warn").className = "notice bad show";
+    $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة.<br>" +
+      "المدعوم حاليًا: <b>11.00 · 13.00 · 13.02 · 13.04 · 13.50 · 13.52 · 14.00 · 14.02</b>";
   } else {
-    $("statusText").textContent = "أنت لست على PS4";
-    $("prog").style.width = "0";
-    $("warn").className = "warnbox show";
-    $("warn").innerHTML = "افتح هذا الرابط من <b>متصفح PlayStation 4</b> ليعمل الجلبريك.<br>" +
-      "<a href=\"jb.html?payload=./payloads/goldhen.bin\">وضع الاختبار (Afterglow)</a> · " +
-      "<a href=\"jb13.html?payload=./payloads/goldhen.bin\">وضع الاختبار (Relapse)</a>";
+    setState("error", "هذا الموقع مخصص لأجهزة PS4 فقط");
+    $("warn").className = "notice show";
+    $("warn").innerHTML = "افتح الرابط من <b>متصفح PlayStation 4</b> ليعمل الجلبريك تلقائيًا.<br>" +
+      "وضع الاختبار: <a href=\"jb.html?payload=./payloads/goldhen.bin\">Afterglow</a> · " +
+      "<a href=\"jb13.html?payload=./payloads/goldhen.bin\">Relapse</a>";
   }
 
   if ("serviceWorker" in navigator) {

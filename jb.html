@@ -3,36 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تنفيذ الثغرة — 14.02</title>
-<style>
-  :root{--bg:#05080f;--line:#16233a;--ps:#2f7cf6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--dim:#7d92ad}
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:#dbe7f6;
-    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
-  body{display:flex;flex-direction:column;padding:14px 16px;gap:12px}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .title{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--ps);box-shadow:0 0 12px var(--ps);animation:p 1.2s infinite}
-  @keyframes p{50%{opacity:.35}}
-  #state{font-size:14px;color:var(--dim)}
-  #state.ok{color:var(--ok)} #state.fail{color:var(--bad)} #state.warn{color:var(--warn)}
-  #statusbar{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#080e18}
-  #statusbar.ok{color:#0b1220;background:var(--ok);border-color:transparent;font-weight:800}
-  #DebugConsole{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:14px;
-    background:#070c14;padding:14px;font-family:"SFMono-Regular",Consolas,"Courier New",monospace;
-    font-size:12.5px;line-height:1.75;direction:ltr;text-align:left}
-  #console{white-space:pre-wrap;word-break:break-word}
-  .c-red{color:#ff7b7b} .c-green{color:#5ee38b} .c-orange{color:#ffc46b} .c-grey{color:#6b7f99}
-  #ramBox{font-size:11px;color:#4d637f;direction:ltr;text-align:left}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px}
-  a{color:#7fb0ff;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:9px}
-  .notice{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(239,68,68,.4);
-    background:rgba(239,68,68,.08);color:#ffb4b4;font-size:13px}
-</style>
+<meta name="theme-color" content="#050810">
+<title>تنفيذ الثغرة — Afterglow</title>
+<link rel="stylesheet" href="css/ps4a.css">
 </head>
-<body>
-  <div class="top">
-    <div class="title"><span class="dot"></span>تنفيذ ثغرة Afterglow</div>
+<body class="jb">
+  <div class="jb-top">
+    <div class="jb-id"><div class="ring sm"></div><span>Afterglow<small>14.00 · 14.02 — بلاي ستور المشتل</small></span></div>
     <div id="state">جاري التحضير…</div>
   </div>
 
@@ -40,9 +17,9 @@
 
   <div id="DebugConsole"><div id="console"></div><div id="out"></div></div>
 
-  <div class="foot">
+  <div class="jb-foot">
     <div id="ramBox">RAM: —</div>
-    <a href="index.html">← رجوع</a>
+    <a href="index.html">رجوع</a>
   </div>
 
 <script src="js/shim.js"></script>
