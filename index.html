@@ -153,7 +153,9 @@
       on("cached", function () { ready("تم تحضير الكاش — جارٍ تنفيذ الثغرة…"); });
       on("updateready", function () {
         try { ac.swapCache(); } catch (e) {}
-        ready("تم تحديث الكاش — جارٍ تنفيذ الثغرة…");
+        cacheEl.textContent = "جاهز ✓";
+        /* نعيد تحميل الصفحة من النسخة الجديدة قبل التنفيذ */
+        setTimeout(function () { location.reload(); }, 150);
       });
       on("noupdate", function () { ready("الكاش محدّث — جارٍ تنفيذ الثغرة…"); });
       on("error", function () {
