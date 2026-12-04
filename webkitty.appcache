@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# WebKitty Lite — 13.00–14.02 — v2.0.0
+# WebKitty Lite — 13.00–14.02 — v2.1.0
 
 CACHE:
 index.html
@@ -20,6 +20,7 @@ src/relapse/mem.js
 src/relapse/int64.js
 src/relapse/ps4_offsets.js
 src/relapse/rpc_worker.js
+src/kpatches/1100.bin
 src/kpatches/1300.bin
 src/kpatches/1302.bin
 src/kpatches/1350.bin

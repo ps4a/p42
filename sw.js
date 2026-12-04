@@ -1,5 +1,5 @@
 /* WebKitty Lite 14.02 — Service Worker (بديل حديث لـ AppCache) */
-var CACHE_NAME = "webkitty-1402-v3";
+var CACHE_NAME = "webkitty-1402-v4";
 var ASSETS = [
   "./",
   "index.html",
@@ -20,6 +20,7 @@ var ASSETS = [
   "src/relapse/int64.js",
   "src/relapse/ps4_offsets.js",
   "src/relapse/rpc_worker.js",
+  "src/kpatches/1100.bin",
   "src/kpatches/1300.bin",
   "src/kpatches/1302.bin",
   "src/kpatches/1350.bin",

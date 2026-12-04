@@ -61,7 +61,7 @@
       </svg>
     </div>
     <h1>WebKitty Lite</h1>
-    <p class="sub">مستضيف ثغرة PS4 — 13.00 إلى 14.02 · يعمل أوفلاين</p>
+    <p class="sub">مستضيف ثغرة PS4 — 11.00 إلى 14.02 · يعمل أوفلاين</p>
   </header>
 
   <div class="card">
@@ -93,7 +93,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var is14 = /^14\.(00|02)$/.test(fw || "");
-  var is13 = /^13\.(00|02|04|50|52)$/.test(fw || "");
+  var is13 = /^(13\.(00|02|04|50|52)|11\.00)$/.test(fw || "");
   var ok = is14 || is13;
 
   $("dev").textContent = isPS4 ? "PlayStation 4" : "ليس PS4";
@@ -119,7 +119,7 @@
     $("prog").style.width = "0";
     $("warn").className = "warnbox show";
     $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة " +
-      "(المدعوم: 13.00، 13.02، 13.04، 13.50، 13.52، 14.00، 14.02).";
+      "(المدعوم: 11.00، 13.00، 13.02، 13.04، 13.50، 13.52، 14.00، 14.02).";
   } else {
     $("statusText").textContent = "أنت لست على PS4";
     $("prog").style.width = "0";
