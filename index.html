@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
-<title>WebKitty Lite — PS4 14.02</title>
+<title>WebKitty Lite — PS4 13.xx / 14.xx</title>
 <style>
   :root{
     --bg:#0b1220; --panel:#111c2f; --panel2:#0f1729; --line:#1f2f4a;
@@ -61,7 +61,7 @@
       </svg>
     </div>
     <h1>WebKitty Lite</h1>
-    <p class="sub">مستضيف ثغرة PS4 — إصداري 14.00 و14.02 · يعمل أوفلاين</p>
+    <p class="sub">مستضيف ثغرة PS4 — 13.00 إلى 14.02 · يعمل أوفلاين</p>
   </header>
 
   <div class="card">
@@ -69,7 +69,7 @@
     <div class="bar"><i id="prog"></i></div>
     <div class="row" style="margin-top:12px"><span>الجهاز</span><span id="dev" class="pill">جاري الفحص…</span></div>
     <div class="row"><span>إصدار النظام</span><span id="fw" class="pill">—</span></div>
-    <div class="row"><span>سلسلة الثغرة</span><span class="pill ok">Slopkit Afterglow</span></div>
+    <div class="row"><span>سلسلة الثغرة</span><span id="chain" class="pill">—</span></div>
     <div class="row"><span>الحزمة</span><span class="pill ok">GoldHEN v2.4b18.14</span></div>
   </div>
 
@@ -77,7 +77,7 @@
 
   <footer>
     <div class="links"><a href="payloads.html">قائمة الحِزم</a> · <a href="help.html">مساعدة</a></div>
-    نسخة محلية من WebKitty — ثغرة Afterglow بواسطة Raw Game · شكرًا ArabPixel ومساهمي المشهد.<br>
+    نسخة محلية من WebKitty — Afterglow (Raw Game) و Relapse (Nathan Fargo) · شكرًا ArabPixel ومساهمي المشهد.<br>
     الاستخدام على مسؤوليتك — لا تُحدّث النظام بعد الجلبريك.
   </footer>
 </div>
@@ -90,20 +90,26 @@
   var isPS4 = ua.indexOf("PlayStation 4") !== -1;
   var m = ua.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/);
   var fw = m ? m[1] + "." + m[2] : null;
-  var supported = /^14\.(00|02)$/.test(fw || "");
   var $ = function (id) { return document.getElementById(id); };
+
+  var is14 = /^14\.(00|02)$/.test(fw || "");
+  var is13 = /^13\.(00|02|04|50|52)$/.test(fw || "");
+  var ok = is14 || is13;
 
   $("dev").textContent = isPS4 ? "PlayStation 4" : "ليس PS4";
   $("dev").className = "pill " + (isPS4 ? "ok" : "warn");
   $("fw").textContent = fw || "غير معروف";
-  $("fw").className = "pill " + (supported ? "ok" : (fw ? "bad" : "warn"));
+  $("fw").className = "pill " + (ok ? "ok" : (fw ? "bad" : "warn"));
+  $("chain").textContent = is14 ? "Slopkit Afterglow" : (is13 ? "Relapse" : "—");
+  $("chain").className = "pill " + (ok ? "ok" : "warn");
 
   function go() {
     try { sessionStorage.setItem("payload_path", PAYLOAD); } catch (e) {}
-    location.replace("jb.html?payload=" + encodeURIComponent(PAYLOAD));
+    var page = is14 ? "jb.html" : "jb13.html";
+    location.replace(page + "?payload=" + encodeURIComponent(PAYLOAD));
   }
 
-  if (isPS4 && supported) {
+  if (isPS4 && ok) {
     /* تشغيل فوري: لا زر ولا عدّاد */
     $("prog").style.width = "100%";
     $("statusText").textContent = "جاري التنفيذ…";
@@ -112,13 +118,15 @@
     $("statusText").textContent = "الإصدار غير مدعوم";
     $("prog").style.width = "0";
     $("warn").className = "warnbox show";
-    $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة (مخصصة لـ 14.00 و14.02).";
+    $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة " +
+      "(المدعوم: 13.00، 13.02، 13.04، 13.50، 13.52، 14.00، 14.02).";
   } else {
     $("statusText").textContent = "أنت لست على PS4";
     $("prog").style.width = "0";
     $("warn").className = "warnbox show";
     $("warn").innerHTML = "افتح هذا الرابط من <b>متصفح PlayStation 4</b> ليعمل الجلبريك.<br>" +
-      "<a href=\"jb.html?payload=./payloads/goldhen.bin\">عرض وضع الاختبار</a>";
+      "<a href=\"jb.html?payload=./payloads/goldhen.bin\">وضع الاختبار (Afterglow)</a> · " +
+      "<a href=\"jb13.html?payload=./payloads/goldhen.bin\">وضع الاختبار (Relapse)</a>";
   }
 
   if ("serviceWorker" in navigator) {
