@@ -1,0 +1,21 @@
+CACHE MANIFEST
+# WebKitty Lite 14.02 — v1.1.0
+
+CACHE:
+index.html
+jb.html
+help.html
+payloads.html
+js/shim.js
+src/slopkit-afterglow/jb.js
+src/slopkit-afterglow/core.js
+src/slopkit-afterglow/mem.js
+src/slopkit-afterglow/int64.js
+src/slopkit-afterglow/ps4_offsets.js
+src/slopkit-afterglow/afterglow.js
+src/kpatches/1400.bin
+src/kpatches/1402.bin
+payloads/goldhen.bin
+
+NETWORK:
+*

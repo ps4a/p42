@@ -1,0 +1,55 @@
+/* WebKitty Lite 14.02 — Service Worker (بديل حديث لـ AppCache) */
+var CACHE_NAME = "webkitty-1402-v2";
+var ASSETS = [
+  "./",
+  "index.html",
+  "jb.html",
+  "help.html",
+  "payloads.html",
+  "js/shim.js",
+  "src/slopkit-afterglow/jb.js",
+  "src/slopkit-afterglow/core.js",
+  "src/slopkit-afterglow/mem.js",
+  "src/slopkit-afterglow/int64.js",
+  "src/slopkit-afterglow/ps4_offsets.js",
+  "src/slopkit-afterglow/afterglow.js",
+  "src/kpatches/1400.bin",
+  "src/kpatches/1402.bin",
+  "payloads/goldhen.bin"
+];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(function (c) {
+      return Promise.all(ASSETS.map(function (u) {
+        return c.add(new Request(u, { cache: "reload" })).catch(function () {});
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        return k === CACHE_NAME ? null : caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (e) {
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    caches.match(e.request).then(function (hit) {
+      if (hit) return hit;
+      return fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (c) { c.put(e.request, copy); }).catch(function () {});
+        return res;
+      }).catch(function () {
+        return caches.match("index.html");
+      });
+    })
+  );
+});
