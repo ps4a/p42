@@ -8,20 +8,28 @@
 <link rel="stylesheet" href="css/ps4a.css">
 </head>
 <body class="jb">
-  <div class="jb-top">
-    <div class="jb-id"><img class="jb-logo" src="img/logo-sm.jpg" alt="بلاي ستور المشتل"><span>Afterglow<small>14.00 · 14.02</small><small>بلاي ستور المشتل · 07749932347</small></span></div>
-    <div id="state">جاري التحضير…</div>
-  </div>
+<div class="run">
+  <img class="logo-img run-logo" src="img/logo.jpg" alt="بلاي ستور المشتل">
+  <div class="run-brand">بلاي ستور المشتل</div>
+  <div class="run-sub">مستضيف الثغرة · <span>Afterglow</span></div>
 
-  <div id="statusbar">لا تُغلق الصفحة أثناء التنفيذ. إذا توقفت العملية أعد فتح المتصفح وحاول مجددًا.</div>
+  <div class="status loading" id="bootBtn" role="status" aria-live="polite"><span class="spin"></span>جارٍ تنفيذ الثغرة…</div>
 
-  <div id="DebugConsole"><div id="console"></div><div id="out"></div></div>
+  <div id="statusbar">لا تُغلق الصفحة. عند ظهور «تم التشغيل بنجاح» أغلق المتصفح وابدأ اللعب.</div>
 
-  <div class="jb-foot">
-    <div id="ramBox">RAM: —</div>
+  <div class="run-foot">
     <a href="index.html">رجوع</a>
+    <a href="#" id="dbgBtn">عرض السجل</a>
   </div>
+
+  <div class="console-wrap" id="consoleWrap">
+    <div id="DebugConsole"><div id="console"></div><div id="out"></div></div>
+  </div>
+
   <div class="jb-credit">بلاي ستور المشتل — جميع الحقوق محفوظة &copy; 2026</div>
+</div>
+<div id="state" style="display:none">…</div>
+<div id="ramBox" style="display:none"></div>
 
 <script src="js/shim.js"></script>
 <script>
@@ -40,8 +48,18 @@
   }
   window.log("[i] بلاي ستور المشتل — 07749932347 — جميع الحقوق محفوظة 2026");
   window.log("[*] الحزمة: " + p);
+
+  if (/[?&]debug=1/.test(location.search)) document.body.className += " debug";
+  var dbg = document.getElementById("dbgBtn");
+  if (dbg) dbg.onclick = function (e) {
+    e.preventDefault();
+    document.body.className = document.body.className.indexOf("debug") > -1
+      ? document.body.className.replace(" debug", "")
+      : document.body.className + " debug";
+  };
 })();
 </script>
 <script type="module" src="./src/slopkit-afterglow/jb.js"></script>
+<script src="js/quiet.js"></script>
 </body>
 </html>

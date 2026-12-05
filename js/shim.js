@@ -60,6 +60,7 @@
         s.className = "ok";
       }
       document.body.classList.add("done");
+      if (window.__quietOk) window.__quietOk();
       var bar = document.getElementById("statusbar");
       if (bar) {
         bar.textContent = "نجح ✔  —  افتح المتصفح وأغلق الصفحة، ثم استخدم GoldHEN من قائمة الألعاب.";
