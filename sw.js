@@ -1,5 +1,5 @@
 /* WebKitty Lite 14.02 — Service Worker (بديل حديث لـ AppCache) */
-var CACHE_NAME = "webkitty-1402-v10";
+var CACHE_NAME = "webkitty-1402-v11";
 var ASSETS = [
   "./",
   "index.html",
