@@ -208,6 +208,16 @@ img,svg{display:block}
 body.debug .console-wrap{display:block}
 .run .jb-credit{margin-top:auto;padding-top:18px;width:100%}
 
+
+/* ---------- بطاقة الحقوق ---------- */
+.rights .pill{white-space:normal;text-align:left;direction:rtl;font-size:12.5px;line-height:1.6;
+  max-width:64%;padding:3px 10px}
+.run-rights{margin:4px 0 6px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(255,255,255,.02);max-width:430px;width:100%;font-size:12px;color:var(--muted);
+  line-height:1.85;text-align:center}
+.run-rights b{display:block;color:var(--gold);font-size:12.5px;margin-bottom:2px}
+.run-rights span{display:block}
+
 /* ============================================================
    الصفحات التوضيحية (help / payloads)
    ============================================================ */
