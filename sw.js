@@ -1,5 +1,5 @@
 /* WebKitty Lite 14.02 — Service Worker (بديل حديث لـ AppCache) */
-var CACHE_NAME = "webkitty-1402-v14";
+var CACHE_NAME = "webkitty-1402-v15";
 var ASSETS = [
   "./",
   "index.html",
@@ -23,26 +23,6 @@ var ASSETS = [
   "src/ps4/impl.js",
   "src/ps4/afterglow.js",
   "src/ps4/payload.bin",
-  "src/slopkit-afterglow/jb.js",
-  "src/slopkit-afterglow/core.js",
-  "src/slopkit-afterglow/mem.js",
-  "src/slopkit-afterglow/int64.js",
-  "src/slopkit-afterglow/ps4_offsets.js",
-  "src/slopkit-afterglow/afterglow.js",
-  "src/relapse/jb.js",
-  "src/relapse/core.js",
-  "src/relapse/mem.js",
-  "src/relapse/int64.js",
-  "src/relapse/ps4_offsets.js",
-  "src/relapse/rpc_worker.js",
-  "src/kpatches/1100.bin",
-  "src/kpatches/1300.bin",
-  "src/kpatches/1302.bin",
-  "src/kpatches/1350.bin",
-  "src/kpatches/1352.bin",
-  "src/kpatches/1400.bin",
-  "src/kpatches/1402.bin",
-  "payloads/goldhen.bin"
 ];
 
 self.addEventListener("install", function (e) {

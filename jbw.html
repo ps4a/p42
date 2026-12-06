@@ -10,7 +10,7 @@
 </head>
 <body class="jb">
 <div class="run">
-  <img class="logo-img run-logo" src="img/logo.jpg" alt="بلاي ستور المشتل">
+  <img class="logo-img run-logo" src="img/logo-sm.jpg" alt="بلاي ستور المشتل">
   <div class="run-brand">بلاي ستور المشتل</div>
   <div class="run-sub">مستضيف الثغرة · <span>Wobkot 9.00 – 14.02</span></div>
 
@@ -51,6 +51,7 @@
     document.body.className = document.body.className.indexOf("debug") > -1
       ? document.body.className.replace(" debug", "")
       : document.body.className + " debug";
+    if (window.__jbFlush) window.__jbFlush();
   };
 
   /* يُستدعى من src/main.js بعد انتهاء kernel_main (تشغيل GoldHEN) */

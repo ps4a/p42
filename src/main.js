@@ -1,8 +1,11 @@
 const logger = {
-  verbose: true, // enable for debug logs
+  verbose: false, // enable for debug logs
+  lines: [],
+  max_lines: 3000,
 
   init() {
     this.console = document.getElementById('console');
+    this.flush();
   },
   info(msg) {
     this.log('[+]', `${msg}`);
@@ -14,12 +17,33 @@ const logger = {
     if (this.verbose) this.log('[*]', `${msg}`);
   },
   log(prefix, msg) {
-    if (!this.console) return;
+    const text = `${prefix} ${String(msg).replace(/\n/g, `\n${prefix} `)}\n`;
 
-    this.console.append(`${prefix} ${String(msg).replace(/\n/g, `\n${prefix} `)}\n`);
-    this.console.scrollTop = this.console.scrollHeight;
+    this.lines.push(text);
+
+    if (this.lines.length > this.max_lines) {
+      this.lines.splice(0, this.lines.length - this.max_lines);
+    }
+
+    /* لا نلمس DOM أثناء التنفيذ (يوفّر ذاكرة المتصفح)؛ يُعرض السجل عند الطلب فقط */
+    if (this.console && document.body && document.body.classList.contains('debug')) {
+      this.console.append(text);
+      this.console.scrollTop = this.console.scrollHeight;
+    }
+  },
+  text() {
+    return this.lines.join('');
+  },
+  flush() {
+    if (this.console) {
+      this.console.textContent = this.text();
+      this.console.scrollTop = this.console.scrollHeight;
+    }
   },
 };
+
+window.__jbLog = () => logger.text();
+window.__jbFlush = () => logger.flush();
 
 window.onerror = function (message, source, line, column, error) {
   let msg = message;

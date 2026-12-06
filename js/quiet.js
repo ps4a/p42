@@ -40,7 +40,7 @@
     var st = document.getElementById("state");
     var log = document.getElementById("console");
     var stText = st ? st.textContent : "";
-    var logText = log ? log.textContent : "";
+    var logText = window.__jbLog ? window.__jbLog() : (log ? log.textContent : "");
 
     if (document.body.className.indexOf("done") > -1 ||
         /تم الجلبريك|jailbreak success|Created bin thread/i.test(stText)) { ok(); return; }
