@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050810">
 <title>مساعدة — بلاي ستور المشتل</title>
+<link rel="icon" href="img/logo-sm.jpg">
 <link rel="stylesheet" href="css/ps4a.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
   <header class="brand" style="margin-bottom:16px">
     <img class="logo-img" src="img/logo.jpg" style="width:86px;height:86px" alt="بلاي ستور المشتل">
     <h1 style="margin-top:12px">كيف تستخدم <span class="accent">الموقع</span></h1>
-    <p class="sub" style="margin:4px 0 0">فتح الحماية تلقائيًا لإصدارات 11.00 و13.00–13.52 و14.00/14.02</p>
+    <p class="sub" style="margin:4px 0 0">فتح الحماية تلقائيًا لكل إصدارات 9.00 حتى 14.02 · محرك Wobkot</p>
   </header>
 
   <div class="card">
@@ -30,7 +31,7 @@
     <ol>
       <li>افتح متصفح الـ PS4 واكتب عنوان الموقع.</li>
       <li>لا يوجد زر «ابدأ» — يبدأ التنفيذ تلقائيًا فور فتح الصفحة.</li>
-      <li>راقب السجل: تظهر مراحل WebKit ثم النواة ثم حقن GoldHEN.</li>
+      <li>الشاشة صامتة: تظهر «جارٍ تنفيذ الثغرة…» ثم «تم التشغيل بنجاح ✓». اضغط «عرض السجل» إن أردت متابعة المراحل.</li>
       <li>عند ظهور <b>«تم الجلبريك بنجاح»</b> أغلق الصفحة وابدأ اللعب.</li>
     </ol>
     <p>بعد الجلبريك راجع صفحة <a href="goldhen.html">شرح GoldHEN بالعربي</a> لفهم كل خيار في قائمته.</p>
@@ -51,11 +52,22 @@
     <h2>4) حل المشاكل</h2>
     <ul>
       <li><b>«هذا الموقع مخصص لأجهزة PS4 فقط»</b>: أنت تفتح الرابط من حاسوب/جوال؛ افتحه من متصفح الجهاز.</li>
-      <li><b>توقف عند «running the primitive»</b>: فشل WebKit — أعد فتح المتصفح وحاول مجددًا (نسبة النجاح ليست 100%).</li>
+      <li><b>«not supported»</b>: إصدار نظامك خارج المدعوم؛ المحرك يغطي 9.00 حتى 14.02 فقط.</li>
+      <li><b>توقف عند «running the primitive» أو بقاء «جارٍ تنفيذ الثغرة» طويلًا</b>: فشل WebKit — أعد فتح المتصفح وحاول مجددًا (نسبة النجاح ليست 100%).</li>
       <li><b>«Restored by the browser»</b>: المتصفح استعاد الصفحة القديمة؛ ارجع للصفحة الرئيسية وابدأ من جديد.</li>
-      <li><b>«no patch set for firmware»</b>: تأكد من وجود ملف الإزاحات المناسب في <code>src/kpatches/</code> مثل <code>1100.bin</code> و<code>1402.bin</code>.</li>
       <li><b>شاشة سوداء أو تعليق الجهاز</b>: أطفئ الجهاز من زر الطاقة مع الضغط المستمر، ثم أعد المحاولة.</li>
     </ul>
+  </div>
+
+  <div class="card">
+    <h2>4.1) محرّكات بديلة</h2>
+    <p>المحرك الأساسي الآن هو <b>Wobkot</b> (9.00 – 14.02، ويشغّل GoldHEN مباشرة داخل النواة بلا بينلودر). إن لم ينجح يمكنك تجربة المحركات القديمة من متصفح الجهاز:</p>
+    <ul>
+      <li><a href="jbw.html">Wobkot</a> — الأساسي لكل الإصدارات من 9.00 حتى 14.02.</li>
+      <li><a href="jb.html">Slopkit Afterglow</a> — بديل لـ 14.00 و14.02.</li>
+      <li><a href="jb13.html">Relapse</a> — بديل لـ 11.00 و13.00 حتى 13.52.</li>
+    </ul>
+    <p class="tip">جميع المحركات محفوظة في الكاش، لذلك تعمل بدون إنترنت أيضًا.</p>
   </div>
 
   <div class="card">
@@ -71,6 +83,7 @@
     <div class="contact">رقم هاتفنا : <span dir="ltr"><a href="tel:07749932347">07749932347</a> - <a href="tel:07733340622">07733340622</a></span></div>
     <div class="loc">موقعنا : بغداد - المشتل - شارع الكوسترات</div>
     <div class="rights">جميع الحقوق محفوظة &copy; 2026</div>
+    <div class="credit">محرّك Wobkot — ufm42 (رخصة MIT) · شكرًا ArabPixel ومساهمي المشهد</div>
   </footer>
 </div>
 </body>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050810">
 <title>بلاي ستور المشتل · مستضيف ثغرة PS4</title>
+<link rel="icon" href="img/logo-sm.jpg">
 <link rel="stylesheet" href="css/ps4a.css">
 </head>
 <body>
@@ -13,7 +14,7 @@
   <header class="brand">
     <img class="logo-img" src="img/logo.jpg" alt="بلاي ستور المشتل">
     <div class="brand-name">بلاي ستور<span>المشتل</span></div>
-    <div class="tagline">مستضيف الثغرة · <b>11.00</b> حتى <b>14.02</b></div>
+    <div class="tagline">مستضيف الثغرة · <b>9.00</b> حتى <b>14.02</b></div>
   </header>
 
   <div class="status loading" id="bootBtn" role="status" aria-live="polite"><span class="spin"></span>جارٍ اكتشاف النظام…</div>
@@ -40,7 +41,7 @@
     <div class="mini"><div class="num" id="visitCount">—</div><div class="lbl">الزيارات</div></div>
     <div class="mini"><div class="num c" id="hostStatus">—</div><div class="lbl">الاتصال</div></div>
     <div class="mini"><div class="num g" id="cacheStatus">—</div><div class="lbl">الكاش</div></div>
-    <div class="mini"><div class="num" id="fwCount">8</div><div class="lbl">إصدارات مدعومة</div></div>
+    <div class="mini"><div class="num" id="fwCount">9+</div><div class="lbl">من 9.00 إلى 14.02</div></div>
   </div>
 
   <nav class="chips">
@@ -55,7 +56,7 @@
     <div class="contact">رقم هاتفنا : <span dir="ltr"><a href="tel:07749932347">07749932347</a> - <a href="tel:07733340622">07733340622</a></span></div>
     <div class="loc">موقعنا : بغداد - المشتل - شارع الكوسترات</div>
     <div class="rights">جميع الحقوق محفوظة &copy; 2026</div>
-    <div class="credit">المحرّكان: Afterglow و Relapse · شكرًا ArabPixel ومساهمي المشهد</div>
+    <div class="credit">محرّك Wobkot (MIT) لـ ufm42 · شكرًا ArabPixel ومساهمي المشهد</div>
   </footer>
 </div>
 
@@ -70,8 +71,8 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var is14 = /^14\.(00|02)$/.test(fw || "");
-  var is13 = /^(13\.(00|02|04|50|52)|11\.00)$/.test(fw || "");
-  var ok = is14 || is13;
+  var major = m ? parseInt(m[1], 10) : 0;
+  var ok = !!m && (major >= 9 && major < 14 || (major === 14 && /^14\.(00|02)$/.test(fw)));
 
   function setPill(id, text, cls) {
     var el = $(id);
@@ -81,7 +82,7 @@
 
   setPill("dev", isPS4 ? "PlayStation 4" : "ليس PS4", isPS4 ? "ok" : "bad");
   setPill("fw", fw || "غير معروف", ok ? "gold" : (fw ? "bad" : "dim"));
-  setPill("chain", is14 ? "Slopkit Afterglow" : (is13 ? "Relapse" : "—"), ok ? "gold" : "dim");
+  setPill("chain", ok ? "Wobkot" : "—", ok ? "gold" : "dim");
 
   var visitKey = "ps4a_mashtal_visits_v1";
   var visits = 1;
@@ -99,7 +100,7 @@
   function go() {
     try { sessionStorage.setItem("payload_path", PAYLOAD); } catch (e) {}
     /* بلا معاملات في الرابط: الكاش يطابق العناوين حرفيًا */
-    location.replace(is14 ? "jb.html" : "jb13.html");
+    location.replace("jbw.html");
   }
 
   var done = false;
@@ -114,14 +115,16 @@
     setState("error", "الإصدار غير مدعوم");
     $("warn").className = "notice bad show";
     $("warn").innerHTML = "إصدار نظامك <b>" + fw + "</b> غير مدعوم في هذه النسخة.<br>" +
-      "المدعوم حاليًا: <b>11.00 · 13.00 · 13.02 · 13.04 · 13.50 · 13.52 · 14.00 · 14.02</b>";
+      "المدعوم حاليًا: <b>من 9.00 حتى 14.02</b> (بما فيها 9.00 · 10.00 · 11.00 · 12.00 · 13.00–13.52 · 14.00 · 14.02).<br>" +
+      "إن كان نظامك 14.04 أو أحدث فلا يوجد له استغلال نواة عام بعد.";
   }
 
   function notPS4() {
     setState("error", "هذا الموقع مخصص لأجهزة PS4 فقط");
     $("warn").className = "notice show";
     $("warn").innerHTML = "افتح الرابط من <b>متصفح PlayStation 4</b> ليعمل الجلبريك تلقائيًا.<br>" +
-      "وضع الاختبار: <a href=\"jb.html\">Afterglow</a> · " +
+      "وضع الاختبار: <a href=\"jbw.html\">Wobkot</a> · " +
+      "<a href=\"jb.html\">Afterglow</a> · " +
       "<a href=\"jb13.html\">Relapse</a>";
   }
 

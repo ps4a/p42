@@ -43,14 +43,15 @@
     var logText = log ? log.textContent : "";
 
     if (document.body.className.indexOf("done") > -1 ||
-        /تم الجلبريك|jailbreak success/i.test(stText)) { ok(); return; }
+        /تم الجلبريك|jailbreak success|Created bin thread/i.test(stText)) { ok(); return; }
 
     if (document.body.className.indexOf("fail") > -1 ||
-        /gave up after|exploit failed/i.test(logText)) {
+        /gave up after|exploit failed|not supported|has no |Failed to load script|Unsupported console|HTTP 4\d\d|HTTP 5\d\d/i.test(logText) ||
+        (Date.now() - t0 > 3000 && /\[-\]/.test(logText))) {
       bad("لم تكتمل العملية");
       return;
     }
 
-    if (Date.now() - t0 > 150000) bad("لم تكتمل العملية");
+    if (Date.now() - t0 > 120000) bad("لم تكتمل العملية");
   }, 800);
 })();
